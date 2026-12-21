@@ -56,6 +56,15 @@ const { Content } = await render(post);
       }
     </header>
     <div class="prose e-content"><Content /></div>
+    <footer class="post__love">
+      <p class="post__love-prompt">Liked this post? Give it some love.</p>
+      <script is:inline src="https://neatstats.net/updoot.js" defer></script>
+      <!-- The script replaces this label once it loads the count. -->
+      <span
+        class="updoot"
+        data-emoji="💜"
+        aria-label="💜 updoot: give this post some love"></span>
+    </footer>
     <a class="u-url sr-only" href={`/blog/${post.id}/`}>Permalink</a>
   </article>
 </BaseLayout>
@@ -102,7 +111,33 @@ const { Content } = await render(post);
     font-size: 0.6875rem;
   }
 
+  .post__love {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px 14px;
+    margin-top: 44px;
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.9375rem;
+  }
+
+  /* If the script is blocked or JavaScript is off, skip the dangling prompt. */
+  .post__love:has(.updoot:empty) {
+    display: none;
+  }
+
+  .post__love-prompt {
+    margin: 0;
+  }
+
+  .post__love .updoot {
+    color: var(--text);
+  }
+
   @media print {
+    .post__love,
     .post__tools {
       display: none;
     }

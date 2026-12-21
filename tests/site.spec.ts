@@ -3,6 +3,7 @@ import AxeBuilder from '@axe-core/playwright';
 import migration from '../docs/garden-migration.json' with { type: 'json' };
 import redirects from '../src/data/legacy-redirects.json' with { type: 'json' };
 
+const neatStats = 'https://neatstats.net';
 const routes = [
   ...new Set([
     '/',
@@ -187,9 +188,12 @@ test('reduced motion, larger text, and same-origin assets', async ({
     performance
       .getEntriesByType('resource')
       .map((e) => e.name)
-      .filter((url) => new URL(url).origin !== location.origin),
+      .map((url) => new URL(url))
+      .filter(({ origin }) => origin !== location.origin)
+      .map(({ origin }) => origin),
   );
-  expect(remoteAssets).toEqual([]);
+  // NeatStats (view count and footer counter) is the only allowed third party.
+  expect(remoteAssets.filter((origin) => origin !== neatStats)).toEqual([]);
 });
 
 test('RSS, sitemap, and local links resolve; imported posts replace the sample', async ({
