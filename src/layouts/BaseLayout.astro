@@ -42,6 +42,8 @@ const active = (href: string) =>
     <meta name="description" content={description} />
     <meta name="author" content={site.name} />
     <meta name="neatstats_verification" content="NeatStats:4a9ced7197ff330b" />
+    <!-- Cookieless view counting; see the colophon for what it sends. -->
+    <script is:inline src="https://neatstats.net/view.js" defer></script>
     {
       (noindex || !site.indexable) && (
         <meta name="robots" content="noindex, nofollow" />
@@ -144,6 +146,18 @@ const active = (href: string) =>
             <Icon name="arrow" /></a
           >
         </div>
+        <p class="footer-counter">
+          <script is:inline src="https://neatstats.net/counter.js" defer
+          ></script>
+          <span
+            class="neatstats-counter"
+            data-style="rainbow"
+            data-scope="site"
+            data-ordinal="true"
+            data-animate="count"
+            data-label="you’re the "
+            data-label-after=" visitor!"></span>
+        </p>
       </footer>
     </div>
   </body>
@@ -287,6 +301,15 @@ const active = (href: string) =>
     text-decoration: underline;
   }
 
+  .footer-counter {
+    /* Reserve the counter's line so it doesn't shift the footer on arrival. */
+    min-height: 2rem;
+    margin: 14px 0 0;
+    color: var(--muted);
+    font-size: 0.75rem;
+    text-align: center;
+  }
+
   .footer-note__commit {
     font-family: var(--font-mono);
     font-size: inherit;
@@ -336,6 +359,10 @@ const active = (href: string) =>
     .footer-signature {
       flex-wrap: wrap;
       gap: 4px 8px;
+    }
+
+    .footer-counter {
+      text-align: left;
     }
 
     .social-links {
